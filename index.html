@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@0;1&family=Poppins:wght@300&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #f8bbd0; /* Soft Pastel Pink */
+            --secondary: #ff80ab;
+            --background: #fff5f8;
+            --text: #4a4a4a;
+            --accent: #d81b60;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Header & Heart Animation */
+        header {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .floating-heart {
+            font-size: 3rem;
+            color: var(--secondary);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Photo Section */
+        .photo-container {
+            position: relative;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            transform: rotate(-2deg);
+            max-width: 85%;
+            margin-bottom: 40px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            display: block;
+            border: 1px solid #eeeeee;
+        }
+
+        /* Wishes Section */
+        .wishes {
+            max-width: 600px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .wishes h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .wishes p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Controls */
+        .controls {
+            margin: 30px 0 100px;
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        button:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        /* Music Toggle */
+        .music-btn {
+            background-color: #fff;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .wishes p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="floating-heart">❤️</div>
+        <h1>Happy Birthday Sanghami</h1>
+    </header>
+
+    <div class="photo-container">
+        <img src="D:\birthday\IMG_9163.jpg"alt="Birthday Girl">
+    </div>
+    <section class="wishes">
+        <h2>To my favorite and special person🫀,</h2>
+        <p>
+            On your special day, I wanted to create a little surprise for you❤️. 
+            May your year be as bright and beautiful as your smile🧿. 
+            Every moment with you is magical✨. I'm so lucky to have you in my life
+            Wishing you endless love, joy and happiness today and always.
+            Thank you🫶
+        </p>
+    </section>
+
+    <div class="controls">
+        <button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+        <button onclick="burst()">Click for a Surprise!</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="D:\birthday\Dheema_Song_lyrics_🎶_Love_insurance_kompany___Anirudh_Ravichander(256k).mp3"type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Confetti Function
+        function burst() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f8bbd0', '#ff80ab', '#d81b60']
+            });
+        }
+
+        // Music Toggle Function
+        const music = document.getElementById('bgMusic');
+        const btn = document.querySelector('.music-btn');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                btn.innerText = "⏸ Pause Music";
+            } else {
+                music.pause();
+                btn.innerText = "🎵 Play Music";
+            }
+        }
+    </script>
+
+</body>
+</html>
